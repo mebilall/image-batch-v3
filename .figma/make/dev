@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/../.."
+# Keep the generated worker out of the source tree.
+mkdir -p .cache/make-image-batch/scripts
+cp Image-Batch-v3/dev.mjs Image-Batch-v3/package.json .cache/make-image-batch/
+cp Image-Batch-v3/scripts/assemble.mjs .cache/make-image-batch/scripts/
+ln -sfn ../../Image-Batch-v3/src .cache/make-image-batch/src
+cd .cache/make-image-batch
+exec node --use-env-proxy dev.mjs --port "${PORT:?PORT is required}"

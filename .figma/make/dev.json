@@ -1,0 +1,8 @@
+{
+  "restartOn": [
+    "Image-Batch-v3/dev.mjs",
+    "Image-Batch-v3/package.json",
+    "Image-Batch-v3/scripts/assemble.mjs",
+    "Image-Batch-v3/src/**"
+  ]
+}

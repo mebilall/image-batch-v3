@@ -1,0 +1,3 @@
+#!/bin/sh
+# Image Batch uses Node built-ins and has no package dependencies.
+exit 0
