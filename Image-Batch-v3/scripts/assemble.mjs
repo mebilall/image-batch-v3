@@ -1,11 +1,16 @@
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs'
 const src = f=>readFileSync(new URL('../src/'+f,import.meta.url),'utf8')
 const combine = (...files)=>files.map(f=>src(f+'.js')).join('\n')
 const assets = {
  '/':['text/html; charset=utf-8',src('index.html')],
  '/ui.css':['text/css',src('ui.css')],
  '/mark.svg':['image/svg+xml',src('mark.svg')],
+ '/robots.txt':['text/plain; charset=utf-8',src('robots.txt')],
  '/app.js':['application/javascript',combine('base','shared','open-images','restore','samples','controls','connection','output')]
+}
+const ogUrl = new URL('../src/og-image.jpg',import.meta.url)
+if(existsSync(ogUrl)){
+ assets['/og-image.jpg']=['image/jpeg',readFileSync(ogUrl,'base64'),true]
 }
 const saved = JSON.parse(src('saved.json'))
 assets['/saved.json']=['application/json',JSON.stringify(saved)]

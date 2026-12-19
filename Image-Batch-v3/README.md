@@ -1,4 +1,9 @@
-# Image Batch
+# Image Batch v3 — Bulk Stock & Open Image Search
+
+Batch-search up to 50 terms at once across **Adobe Stock**, **Openverse**, and **Wikimedia Commons**, filter by asset type, orientation, and AI content, attach licensed originals, and export selections as a ZIP archive.
+
+![Image Batch v3 Screenshot](docs/screenshot.jpg)
+
 ## Quick start
 
 Install Node.js 24. Extract the entire ZIP into a writable folder. On Windows, double-click `START.cmd`. On any platform run `node dev.mjs` from this folder and open http://127.0.0.1:4173 in a browser. No npm dependencies are required. Keep the terminal open and press Ctrl+C when finished.
